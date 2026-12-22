@@ -26,7 +26,8 @@ jobs:
         run: npm ci
 
       - name: Install client dependencies
-        run: npm ci --prefix client
+        # the client's old react alpha pin conflicts with peer ranges under npm 7+
+        run: npm ci --prefix client --legacy-peer-deps
 
       - name: Build client
         run: npm run client-build
